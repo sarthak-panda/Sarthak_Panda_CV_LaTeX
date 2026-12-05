@@ -1,0 +1,309 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================================
+% Modern ATS-Compatible LaTeX CV (Awesome-CV + Intern Fair Fusion)
+% Compiler: pdfLaTeX (Overleaf default - compiles out of the box)
+% Toggle header photo & IITD logo: \showheaderimagestrue / \showheaderimagesfalse
+% ============================================================================
+\newif\ifshowheaderimages
+\showheaderimagestrue
+
+% Strict ATS / Unicode text extraction compatibility
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% Editorial Font Pairing:
+% - Body: Bitstream Charter (crisp, executive, high-readability modern serif)
+% - Display / Headings / Dates / Badges: TeX Gyre Adventor (sleek geometric sans)
+\usepackage{charter}
+\usepackage[scale=0.86]{tgadventor}
+\usepackage[protrusion=true,expansion=true,stretch=16,shrink=16]{microtype}
+
+% Page geometry (A4, balanced margins for strict single-page fit)
+\usepackage[a4paper,left=0.40in,right=0.40in,top=0.28in,bottom=0.28in]{geometry}
+
+% Visual design & links (single-column linear reading order for ATS)
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Executive Awesome-CV Palette harmonizing with the IIT Delhi crest
+\definecolor{navy}{RGB}{20, 36, 61}         % Deep slate-navy for titles & structure
+\definecolor{accent}{RGB}{165, 22, 34}      % Refined IITD crimson accent
+\definecolor{bodytext}{RGB}{32, 39, 49}     % High-contrast dark charcoal body text
+\definecolor{muted}{RGB}{88, 99, 114}       % Subtle slate for advisors & metadata
+\definecolor{rulegray}{RGB}{192, 202, 216}  % Crisp hairline section rules
+\definecolor{headerbg}{RGB}{246, 248, 251}  % Soft cool tint for header card
+\definecolor{pillbg}{RGB}{251, 242, 243}    % Soft crimson tint for metric highlights
+\definecolor{pillborder}{RGB}{228, 185, 189}% Soft crimson border for metric badges
+\definecolor{skillbg}{RGB}{247, 249, 252}   % Subtle slate tint for skills panel
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=navy,
+    linkcolor=navy,
+    pdfauthor={Sarthak Panda},
+    pdftitle={Sarthak Panda - Resume},
+    pdfsubject={Computer Science and Engineering Resume - IIT Delhi},
+    pdfkeywords={Computer Science, IIT Delhi, C++, Python, CUDA, Linux Kernel, Systems, LLM Evaluation, Goldman Sachs}
+}
+
+\pagestyle{empty}
+\frenchspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{bodytext}
+\fontsize{8.35pt}{10.35pt}\selectfont
+
+% Calibrated inter-word spacing for Charter body text (natural, even line fill)
+\spaceskip=0.25em plus 0.10em minus 0.06em
+
+% Helper for geometric sans-serif with clean word spacing (100% ATS-safe across parsers)
+\newcommand{\sftext}[1]{{\sffamily\spaceskip=0.30em plus 0.08em minus 0.04em #1}}
+
+% Tasteful keyword anchor inside bullets
+\newcommand{\kw}[1]{{\textbf{\color{navy}#1}}}
+
+% Metric badge using native \fcolorbox (100% ATS-safe in pypdf & pdftotext)
+\newcommand{\metricpill}[1]{%
+  \setlength{\fboxsep}{2.2pt}\setlength{\fboxrule}{0.45pt}%
+  \fcolorbox{pillborder}{pillbg}{\sftext{\bfseries\fontsize{7.7pt}{9pt}\selectfont\color{accent}\hspace{2pt}#1\hspace{2pt}}}%
+}
+
+% Tiny crisp vector bullet marker (zero garbage Unicode glyphs in ATS!)
+\newcommand{\cvtri}{%
+  \tikz[baseline=-0.10ex]{\fill[accent] (0,0) -- (3.0pt,1.7pt) -- (0,3.4pt) -- cycle;}%
+}
+
+% Tiny crisp vector contact icons (zero garbage Unicode characters in ATS!)
+\newcommand{\iconpin}{%
+  \tikz[baseline=-0.12ex, scale=0.11]{%
+    \draw[accent, line width=0.72pt] (0,1.25) circle (0.85);%
+    \fill[accent] (0,1.25) circle (0.28);%
+    \draw[accent, line width=0.72pt] (-0.72,0.78) -- (0,-0.48) -- (0.72,0.78);%
+  }\hspace{2.2pt}%
+}
+\newcommand{\iconphone}{%
+  \tikz[baseline=-0.12ex, scale=0.11]{%
+    \draw[accent, line width=0.72pt, rounded corners=0.6pt] (-0.68,-0.45) rectangle (0.68,1.82);%
+    \fill[accent] (0,-0.15) circle (0.18);%
+  }\hspace{2.2pt}%
+}
+\newcommand{\iconmail}{%
+  \tikz[baseline=-0.12ex, scale=0.11]{%
+    \draw[accent, line width=0.72pt, rounded corners=0.4pt] (-1.05,-0.25) rectangle (1.05,1.45);%
+    \draw[accent, line width=0.68pt] (-1.02,1.40) -- (0,0.45) -- (1.02,1.40);%
+  }\hspace{2.4pt}%
+}
+\newcommand{\iconlink}{%
+  \tikz[baseline=-0.12ex, scale=0.11]{%
+    \draw[accent, line width=0.72pt, rounded corners=0.4pt] (-0.85,-0.25) rectangle (0.85,1.45);%
+    \fill[accent] (-0.38,1.05) circle (0.16);%
+    \draw[accent, line width=0.72pt] (-0.38,0.12) -- (-0.38,0.78);%
+    \draw[accent, line width=0.72pt] (0.02,0.12) -- (0.02,0.78);%
+    \draw[accent, line width=0.72pt] (0.02,0.62) .. controls (0.28,0.85) and (0.50,0.75) .. (0.50,0.45) -- (0.50,0.12);%
+  }\hspace{2.4pt}%
+}
+\newcommand{\iconcode}{%
+  \tikz[baseline=-0.12ex, scale=0.11]{%
+    \draw[accent, line width=0.72pt] (-0.4,1.25) -- (-1.05,0.6) -- (-0.4,-0.05);%
+    \draw[accent, line width=0.72pt] (0.4,1.25) -- (1.05,0.6) -- (0.4,-0.05);%
+    \draw[accent, line width=0.68pt] (0.16,1.35) -- (-0.16,-0.15);%
+  }\hspace{2.4pt}%
+}
+
+% Awesome-CV signature section header: crimson 3-letter lead + navy title + full-width dual-tone rule
+\newcommand{\cvsection}[2]{%
+  \vspace{6.0pt}%
+  \noindent\sftext{\bfseries\fontsize{9.5pt}{10.8pt}\selectfont%
+    \textcolor{accent}{#1}\textcolor{navy}{#2}}%
+  \hspace{5pt}%
+  {\color{accent}\rule[0.36ex]{18pt}{1.35pt}}%
+  {\color{rulegray}\leaders\hrule height 0.45ex depth -0.34ex\hfill\mbox{}}\par
+  \vspace{3.0pt}%
+}
+
+% Single-column entry header (clean hierarchy, linear ATS reading flow)
+\newcommand{\entryhead}[3]{%
+  \vspace{2.5pt}%
+  \noindent\sftext{\bfseries\fontsize{8.65pt}{10.2pt}\selectfont\color{navy}#1}%
+  \ifx&#2&\else\ \textcolor{accent!65}{|}\ {\color{muted}\textit{#2}}\fi%
+  \hfill\sftext{\bfseries\fontsize{7.9pt}{9.5pt}\selectfont\color{accent}#3}\par
+  \vspace{1.2pt}%
+}
+
+% Crisp bullet list with subtle crimson vector arrow marker
+\newenvironment{cvbullets}{%
+  \begin{itemize}[leftmargin=1.08em, itemsep=1.25pt, topsep=0.4pt, parsep=0pt, partopsep=0pt, label=\cvtri]
+}{%
+  \end{itemize}\vspace{1.6pt}%
+}
+
+\begin{document}
+
+% ============================================================================
+% HEADER BANNER
+% ============================================================================
+\noindent
+\begin{tikzpicture}
+  \node[fill=headerbg, draw=rulegray, line width=0.55pt, rounded corners=3pt, inner xsep=9pt, inner ysep=6.2pt, text width=\dimexpr\textwidth-18.6pt\relax] (hdr) {%
+    \ifshowheaderimages
+      \begin{minipage}[c]{1.48cm}
+        \includegraphics[width=1.42cm]{iitd_logo.png}
+      \end{minipage}%
+      \hfill
+      \begin{minipage}[c]{\dimexpr\textwidth - 3.85cm\relax}
+        \centering
+        {\sftext{\fontsize{19.5pt}{21.5pt}\selectfont%
+          \textls[70]{{\color{navy!72}SARTHAK}\hspace{4.5pt}{\bfseries\color{navy}PANDA}}}}\\[2.6pt]
+        {\sftext{\bfseries\fontsize{7.95pt}{9.6pt}\selectfont\color{accent}%
+          B.Tech. \& M.Tech. (Dual Degree) in Computer Science \& Engineering\ \textcolor{rulegray}{|}\ Indian Institute of Technology Delhi}}\\[3.6pt]
+        {\sftext{\fontsize{7.85pt}{9.6pt}\selectfont\color{bodytext}%
+          \iconpin New Delhi, India\hspace{9pt}%
+          \iconphone\href{tel:+917894553970}{+91 7894553970}\hspace{9pt}%
+          \iconmail\href{mailto:cs5221217@iitd.ac.in}{cs5221217@iitd.ac.in}\\[2pt]
+          \iconlink\href{https://www.linkedin.com/in/panda-sarthak/}{linkedin.com/in/panda-sarthak}\hspace{11pt}%
+          \iconcode\href{https://github.com/sarthak-panda}{github.com/sarthak-panda}%
+        }}
+      \end{minipage}%
+      \hfill
+      \begin{minipage}[c]{1.40cm}
+        \raggedleft
+        \begin{tikzpicture}
+          \clip[rounded corners=3.5pt] (0,0) rectangle (1.32cm,1.52cm);
+          \node[anchor=south west, inner sep=0] at (0,0) {\includegraphics[width=1.32cm]{profile_photo.jpg}};
+          \draw[rounded corners=3.5pt, color=navy!30, line width=0.7pt] (0,0) rectangle (1.32cm,1.52cm);
+        \end{tikzpicture}
+      \end{minipage}
+    \else
+      \begin{center}
+        {\sftext{\fontsize{19.5pt}{21.5pt}\selectfont%
+          \textls[70]{{\color{navy!72}SARTHAK}\hspace{4.5pt}{\bfseries\color{navy}PANDA}}}}\\[2.6pt]
+        {\sftext{\bfseries\fontsize{7.95pt}{9.6pt}\selectfont\color{accent}%
+          B.Tech. \& M.Tech. (Dual Degree) in Computer Science \& Engineering\ \textcolor{rulegray}{|}\ Indian Institute of Technology Delhi}}\\[3.6pt]
+        {\sftext{\fontsize{7.85pt}{9.6pt}\selectfont\color{bodytext}%
+          \iconpin New Delhi, India\hspace{9pt}%
+          \iconphone\href{tel:+917894553970}{+91 7894553970}\hspace{9pt}%
+          \iconmail\href{mailto:cs5221217@iitd.ac.in}{cs5221217@iitd.ac.in}\hspace{9pt}%
+          \iconlink\href{https://www.linkedin.com/in/panda-sarthak/}{linkedin.com/in/panda-sarthak}\hspace{9pt}%
+          \iconcode\href{https://github.com/sarthak-panda}{github.com/sarthak-panda}%
+        }}
+      \end{center}
+    \fi
+  };
+  % Signature top crimson accent bar along header card
+  \fill[accent] ([xshift=2.2pt,yshift=0.2pt]hdr.north west) rectangle ([xshift=-2.2pt,yshift=-2.3pt]hdr.north east);
+\end{tikzpicture}
+
+\vspace{-1.5pt}
+
+% ============================================================================
+% EDUCATION
+% ============================================================================
+\cvsection{EDU}{CATION}
+\noindent\sftext{\bfseries\fontsize{8.8pt}{10.5pt}\selectfont\color{navy}Indian Institute of Technology Delhi}
+\hfill\sftext{\bfseries\fontsize{7.9pt}{9.5pt}\selectfont\color{accent}2022 -- 2027 (Expected)}\\[1.8pt]
+\noindent{\textit{B.Tech. and M.Tech. (Dual Degree) in Computer Science \& Engineering}}
+\hfill\metricpill{CGPA: 9.05 / 10.0}\hspace{4pt}\metricpill{Department Rank: 8}\\[3.4pt]
+\noindent\sftext{\bfseries\fontsize{7.95pt}{9.6pt}\selectfont\color{navy}CBSE Class XII (Senior Secondary), ODM}\ \textcolor{rulegray}{|}\ {\textbf{97.0\%}}\ {\color{muted}(2022)}
+\hfill\sftext{\bfseries\fontsize{7.95pt}{9.6pt}\selectfont\color{navy}CBSE Class X (Secondary), VSV}\ \textcolor{rulegray}{|}\ {\textbf{94.5\%}}\ {\color{muted}(2020)}
+
+% ============================================================================
+% EXPERIENCE
+% ============================================================================
+\cvsection{EXP}{ERIENCE}
+
+\entryhead{Goldman Sachs, GenAI Team}{Summer Analyst, Auto Evaluation Framework \textbar\ Hyderabad}{May 2026 -- Jul 2026}
+\begin{cvbullets}
+  \item Extended the \kw{Auto Evaluation Framework} to benchmark LLM response quality across diverse modalities and configs.
+  \item Built an \kw{LLM-as-a-Judge} pipeline for document attachments validating correctness against ground truth and groundedness.
+  \item Developed multi-server \kw{MCP Evaluations} scoring tool selection, argument correctness, and final response accuracy.
+  \item Evaluated auto-eval libraries (\kw{DeepEval, Ragas, MLflow}), agent evaluation methods, and protocols (\kw{AGUI, A2UI, A2A}).
+\end{cvbullets}
+
+\entryhead{IIT Delhi (SURA)}{Research Intern, Heuristic Sieving for SVP with RP-Trees \textbar\ Prof. Rajendra Kumar}{May 2024 -- Jun 2024}
+\begin{cvbullets}
+  \item Analyzed time and space bounds of existing \kw{NV-sieve} and \kw{angular LSH} SVP solvers to isolate high-dimensional bottlenecks.
+  \item Designed an \kw{RP-tree augmented NV-sieve} replacing LSH hash lookups with defeatist tree searches for faster NN search.
+  \item Proved asymptotic sieving-time reduction from \kw{O(2\textsuperscript{0.328n})} (LSH) to \kw{O(2\textsuperscript{0.207n})}, improving scalability in higher dimensions.
+\end{cvbullets}
+
+% ============================================================================
+% PROJECTS
+% ============================================================================
+\cvsection{PRO}{JECTS}
+
+\entryhead{Smart Block Device Driver with Cache Management and Async I/O}{Prof. Smruti Sarangi \textbar\ Operating Systems}{Apr 2025}
+\begin{cvbullets}
+  \item Developed a loadable \kw{Linux kernel module} implementing a smart block device driver using multi-queue block layer (\kw{blk-mq}).
+  \item Engineered \kw{asynchronous write operations} via workqueue-managed in-memory caching using custom linked-list structures.
+  \item Built \kw{dynamic cache management} with runtime size tuning via a \kw{procfs} interface, supporting auto-flush and force-flush.
+  \item Validated cache-to-disk coherency and performance on \kw{ext4} loopback devices via automated direct I/O tests (dd oflag=direct).
+\end{cvbullets}
+
+\entryhead{CUDA-Based Parallel Matrix Rearrangement}{Prof. Subodh Kumar \textbar\ Distributed \& Parallel Programming}{Apr 2025}
+\begin{cvbullets}
+  \item Developed a \kw{CUDA} solution using frequency arrays and prefix sums so each entry equals the max in its top-left submatrix.
+  \item Parallelized frequency counting across CUDA block threads using \kw{atomic increments} for fast concurrent histogram building.
+  \item Implemented an in-block \kw{Blelloch scan} in shared memory using upsweep and downsweep phases for \kw{O(log n)} prefix sums.
+\end{cvbullets}
+
+\entryhead{Linux Kernel Gang Scheduler for HPC Workloads}{Prof. Smruti Sarangi \textbar\ Operating Systems}{Mar 2025}
+\begin{cvbullets}
+  \item Implemented a custom \kw{Linux gang scheduling class} to co-schedule interdependent HPC threads simultaneously across cores.
+  \item Added kernel \kw{system calls} (sys\_register\_gang, sys\_exit\_gang, sys\_list) to manage gang registration and thread lifecycle.
+  \item Engineered \kw{IPI-based synchronization} with per-CPU variables and timer callbacks to coordinate gang execution across cores.
+  \item Built custom linked-list runqueues implementing core scheduler callbacks including enqueue, dequeue, and pick\_next\_task.
+\end{cvbullets}
+
+\entryhead{TCP-Like Reliable Protocol over UDP (SDN Implementation)}{Prof. Tarun Mangla \textbar\ Computer Networks}{Oct 2024}
+\begin{cvbullets}
+  \item Built a \kw{reliable transport layer over UDP} with cumulative ACKs, timeout resends, and fast recovery for lossless delivery.
+  \item Implemented \kw{TCP Reno} congestion control using slow-start, AIMD, and fast recovery to dynamically tune the send window.
+  \item Simulated linear and dumbbell topologies on \kw{Mininet} to measure throughput and RTT under varying loss and latency.
+  \item Built \kw{TCP Cubic} and compared it to Reno via \kw{Jain's fairness index}, showing Reno's edge at low BDP and Cubic's at high delay.
+\end{cvbullets}
+
+\entryhead{Configurable Cache Simulator}{Prof. Kolin Paul \textbar\ Computer Architecture}{Apr 2024}
+\begin{cvbullets}
+  \item Developed a general \kw{C++ cache simulator} modeling arbitrary \textit{m}-way set-associative caches for memory hierarchy analysis.
+  \item Supported configurable policies including \kw{LRU/FIFO}, \kw{Write-Back/Write-Through}, and \kw{Write-Allocate/No-Write-Allocate}.
+  \item Evaluated configurations across load and store trace files to determine the optimal cache parameters maximizing hit ratio.
+\end{cvbullets}
+
+% ============================================================================
+% TECHNICAL SKILLS
+% ============================================================================
+\cvsection{TEC}{HNICAL SKILLS}
+\noindent\begin{tikzpicture}
+  \node[fill=skillbg, draw=rulegray, line width=0.45pt, rounded corners=2.5pt, inner xsep=7pt, inner ysep=4.8pt, text width=\dimexpr\textwidth-14.5pt\relax] (sk) {%
+    {\fontsize{8.05pt}{9.8pt}\selectfont%
+      \sftext{\bfseries\fontsize{7.85pt}{9.6pt}\selectfont\color{navy}Languages \& Systems:}\ C/C++, Python, CUDA, SQL, Bash, OCaml, VHDL, OpenMP, MPI, Linux Kernel, blk-mq, procfs, Mininet, SDN\\[2.2pt]
+      \sftext{\bfseries\fontsize{7.85pt}{9.6pt}\selectfont\color{navy}AI/ML, Eval \& Tools:}\ PyTorch, NumPy, Pandas, LLM Evaluation (DeepEval, Ragas, MLflow), LLM-as-a-Judge, MCP, A2A, A2UI, AGUI, Git%
+    }%
+  };
+  \fill[accent] ([yshift=-1.5pt]sk.north west) rectangle ([xshift=2.2pt,yshift=1.5pt]sk.south west);
+\end{tikzpicture}
+
+% ============================================================================
+% ACHIEVEMENTS
+% ============================================================================
+\cvsection{ACH}{IEVEMENTS}
+\begin{cvbullets}
+  \item \kw{KVPY Scholar:} Qualified the national KVPY SX stream fellowship exam (2021--22) conducted by IISc Bangalore.
+  \item \kw{National Top 1\% (NSEP \& NSEA):} Awarded Certificate of Merit in Stage-I Physics and Astronomy Olympiads by IAPT.
+  \item \kw{IIT Delhi Semester Merit Award:} Recognized for placing in the top 7\% of the undergraduate batch during Semester I at IITD.
+\end{cvbullets}
+
+% ============================================================================
+% EXTRACURRICULAR ACTIVITIES
+% ============================================================================
+\cvsection{EXT}{RACURRICULAR ACTIVITIES}
+\noindent\sftext{\bfseries\fontsize{8.15pt}{9.8pt}\selectfont\color{navy}Teaching Intern, National Service Scheme (NSS)}\ \textcolor{accent!65}{|}\ Taught underprivileged students as part of the IIT Delhi NSS internship\hfill\sftext{\bfseries\fontsize{7.9pt}{9.5pt}\selectfont\color{accent}Jun 2023}
+
+\end{document}
